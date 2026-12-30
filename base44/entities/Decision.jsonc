@@ -40,5 +40,35 @@
   "required": [
     "title",
     "context"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.responsible": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.responsible": "{{user.email}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
