@@ -138,7 +138,7 @@ export default function Communication() {
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.map(msg => {
-                const isMe = msg.sender_email === user?.email;
+                const isMe = msg.created_by_id === user?.id;
                 return (
                   <div key={msg.id} className={`flex gap-2.5 ${isMe ? "justify-end" : ""}`}>
                     {!isMe && (

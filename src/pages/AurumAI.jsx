@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
 import { Bot, Send, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,6 @@ const quickActions = [
 ];
 
 export default function AurumAI() {
-  const { user } = useOutletContext();
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,35 +24,10 @@ export default function AurumAI() {
     setInput("");
     setLoading(true);
 
-    const contextParts = [];
-
     try {
-      const [tasks, decisions, ideas, updates] = await Promise.all([
-        base44.entities.Task.list("-created_date", 20),
-        base44.entities.Decision.list("-created_date", 10),
-        base44.entities.Idea.list("-created_date", 10),
-        base44.entities.Update.list("-created_date", 10),
-      ]);
-
-      if (tasks.length) contextParts.push("TAREFAS: " + JSON.stringify(tasks.map(t => ({ title: t.title, status: t.status, priority: t.priority, assignee: t.assignee_name }))));
-      if (decisions.length) contextParts.push("DECISÕES: " + JSON.stringify(decisions.map(d => ({ title: d.title, status: d.status, decision: d.decision }))));
-      if (ideas.length) contextParts.push("IDEIAS: " + JSON.stringify(ideas.map(i => ({ title: i.title, status: i.status }))));
-      if (updates.length) contextParts.push("ATUALIZAÇÕES: " + JSON.stringify(updates.map(u => ({ text: u.text, author: u.author_name }))));
-    } catch (e) {
-      // continue without context
-    }
-
-    const systemPrompt = `Você é o APP VELHO AI, assistente inteligente do APP VELHO. Você ajuda a equipe com resumos, análises e sugestões estratégicas. Responda sempre em português brasileiro, de forma clara e objetiva. Usuário atual: ${user?.full_name || "Membro"}.
-
-CONTEXTO ATUAL DO APP VELHO:
-${contextParts.join("\n\n")}`;
-
-    try {
-      const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `${systemPrompt}\n\nPergunta do usuário: ${text.trim()}`,
-        model: "claude_sonnet_4_6",
-      });
-      setMessages(prev => [...prev, { role: "assistant", content: response }]);
+      const res = await base44.functions.invoke("askAssistant", { question: text.trim() });
+      const answer = res?.data?.answer || "Desculpe, não consegui responder agora.";
+      setMessages(prev => [...prev, { role: "assistant", content: answer }]);
     } catch (e) {
       setMessages(prev => [...prev, { role: "assistant", content: "Desculpe, houve um erro ao processar sua pergunta." }]);
     }

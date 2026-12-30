@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 function buildPayload(entityName, eventType, data, oldData) {
   const d = data || {};
@@ -7,64 +7,64 @@ function buildPayload(entityName, eventType, data, oldData) {
   switch (entityName) {
     case 'Task': {
       if (eventType === 'create') {
-        return { icon: '📋', title: `📋 Nova tarefa criada: ${d.title}`, link: '/tarefas', actor: d.created_by };
+        return { icon: '📋', title: `📋 Nova tarefa criada: ${d.title}`, link: '/tarefas', actor: d.created_by_id };
       }
       if (eventType === 'update') {
         if (d.status === 'in_progress' && old.status !== 'in_progress') {
-          return { icon: '🔄', title: `🔄 Tarefa em andamento: ${d.title}`, link: '/tarefas', actor: d.created_by };
+          return { icon: '🔄', title: `🔄 Tarefa em andamento: ${d.title}`, link: '/tarefas', actor: d.created_by_id };
         }
         if (d.status === 'done' && old.status !== 'done') {
-          return { icon: '✅', title: `✅ Tarefa concluída: ${d.title}`, link: '/tarefas', actor: d.created_by };
+          return { icon: '✅', title: `✅ Tarefa concluída: ${d.title}`, link: '/tarefas', actor: d.created_by_id };
         }
-        return { icon: '✏️', title: `✏️ Tarefa atualizada: ${d.title}`, link: '/tarefas', actor: d.created_by };
+        return { icon: '✏️', title: `✏️ Tarefa atualizada: ${d.title}`, link: '/tarefas', actor: d.created_by_id };
       }
       if (eventType === 'delete') {
-        return { icon: '🗑️', title: `🗑️ Tarefa removida: ${d.title || 'sem título'}`, link: '/tarefas', actor: d.created_by };
+        return { icon: '🗑️', title: `🗑️ Tarefa removida: ${d.title || 'sem título'}`, link: '/tarefas', actor: d.created_by_id };
       }
       break;
     }
     case 'Message': {
       if (eventType === 'create') {
         const preview = (d.text || '').slice(0, 60);
-        return { icon: '💬', title: `💬 ${d.sender_name || 'Alguém'}: ${preview}`, link: '/comunicacao', actor: d.sender_email };
+        return { icon: '💬', title: `💬 ${d.sender_name || 'Alguém'}: ${preview}`, link: '/comunicacao', actor: d.created_by_id };
       }
       break;
     }
     case 'Update': {
       if (eventType === 'create') {
-        return { icon: '📢', title: `📢 ${d.author_name || 'Alguém'} publicou uma atualização`, link: '/atualizacoes', actor: d.author_email };
+        return { icon: '📢', title: `📢 ${d.author_name || 'Alguém'} publicou uma atualização`, link: '/atualizacoes', actor: d.created_by_id };
       }
       break;
     }
     case 'Decision': {
       if (eventType === 'create') {
-        return { icon: '⚖️', title: `⚖️ Nova decisão: ${d.title}`, link: '/decisoes', actor: d.created_by };
+        return { icon: '⚖️', title: `⚖️ Nova decisão: ${d.title}`, link: '/decisoes', actor: d.created_by_id };
       }
       if (eventType === 'update') {
-        return { icon: '✏️', title: `✏️ Decisão atualizada: ${d.title}`, link: '/decisoes', actor: d.created_by };
+        return { icon: '✏️', title: `✏️ Decisão atualizada: ${d.title}`, link: '/decisoes', actor: d.created_by_id };
       }
       break;
     }
     case 'Idea': {
       if (eventType === 'create') {
-        return { icon: '💡', title: `💡 Nova ideia: ${d.title}`, link: '/ideias', actor: d.author_email || d.created_by };
+        return { icon: '💡', title: `💡 Nova ideia: ${d.title}`, link: '/ideias', actor: d.created_by_id };
       }
       if (eventType === 'update') {
         const statusLabels = { new: 'Nova', analyzing: 'Em análise', approved: 'Aprovada', rejected: 'Rejeitada' };
         const label = statusLabels[d.status] || d.status;
-        return { icon: '💡', title: `💡 Ideia "${d.title}" agora está: ${label}`, link: '/ideias', actor: d.created_by };
+        return { icon: '💡', title: `💡 Ideia "${d.title}" agora está: ${label}`, link: '/ideias', actor: d.created_by_id };
       }
       break;
     }
     case 'Document': {
       if (eventType === 'create') {
-        return { icon: '📄', title: `📄 Novo arquivo: ${d.name}`, link: '/documentos', actor: d.created_by };
+        return { icon: '📄', title: `📄 Novo arquivo: ${d.name}`, link: '/documentos', actor: d.created_by_id };
       }
       break;
     }
     case 'Folder': {
       if (eventType === 'create') {
-        return { icon: '📁', title: `📁 Nova pasta criada: ${d.name}`, link: '/documentos', actor: d.created_by };
+        return { icon: '📁', title: `📁 Nova pasta criada: ${d.name}`, link: '/documentos', actor: d.created_by_id };
       }
       break;
     }
@@ -74,10 +74,15 @@ function buildPayload(entityName, eventType, data, oldData) {
   return null;
 }
 
-Deno.serve(async (req) => {
+export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
-    const body = await req.json();
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const body = await req.json().catch(() => ({}));
     const { event, data, old_data } = body;
 
     if (!event) {
@@ -90,7 +95,7 @@ Deno.serve(async (req) => {
     }
 
     const users = await base44.asServiceRole.entities.User.list();
-    const targets = users.filter(u => u.email && u.email !== payload.actor);
+    const targets = users.filter(u => u.email && u.id !== payload.actor);
 
     await Promise.all(
       targets.map(u =>
@@ -108,6 +113,10 @@ Deno.serve(async (req) => {
 
     return Response.json({ sent: targets.length });
   } catch (error) {
+    if (error.status === 429) {
+      const { headers } = error.originalError?.response ?? error.response ?? error;
+      return Response.json({ error: error.message }, { status: 429, headers: { 'Retry-After': headers?.get?.('retry-after') ?? '60' } });
+    }
     return Response.json({ error: error.message }, { status: 500 });
   }
-});
+}

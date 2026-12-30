@@ -17,7 +17,7 @@ export default function DocListView({
   const sortFn = (a, b) => {
     let va, vb;
     if (sort.col === "name") { va = a.name?.toLowerCase(); vb = b.name?.toLowerCase(); }
-    else if (sort.col === "author") { va = a.author_name || a.created_by || ""; vb = b.author_name || b.created_by || ""; }
+    else if (sort.col === "author") { va = a.author_name || ""; vb = b.author_name || ""; }
     else if (sort.col === "modified") { va = a.modified_date || a.updated_date || ""; vb = b.modified_date || b.updated_date || ""; }
     else if (sort.col === "type") { va = extLabel(a.name); vb = extLabel(b.name); }
     return sort.dir === "asc" ? (va > vb ? 1 : -1) : (va < vb ? 1 : -1);
@@ -73,7 +73,7 @@ export default function DocListView({
                     {f.name}
                   </div>
                 </td>
-                <td className="py-2 text-xs text-muted-foreground">{f.created_by?.split("@")[0] || "—"}</td>
+                <td className="py-2 text-xs text-muted-foreground">—</td>
                 <td className="py-2 text-xs text-muted-foreground">{moment(f.updated_date).format("DD/MM/YY HH:mm")}</td>
                 <td className="py-2 text-xs text-muted-foreground">Pasta</td>
                 <td className="py-2">
@@ -103,7 +103,7 @@ export default function DocListView({
                     {f.name}
                   </div>
                 </td>
-                <td className="py-2 text-xs text-muted-foreground">{f.author_name || f.created_by?.split("@")[0] || "—"}</td>
+                <td className="py-2 text-xs text-muted-foreground">{f.author_name || "—"}</td>
                 <td className="py-2 text-xs text-muted-foreground">{moment(f.modified_date || f.updated_date).format("DD/MM/YY HH:mm")}</td>
                 <td className="py-2 text-xs text-muted-foreground">{extLabel(f.name)} {f.file_size ? "· " + formatSize(f.file_size) : ""}</td>
                 <td className="py-2">

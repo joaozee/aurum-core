@@ -16,7 +16,21 @@
     },
     "sender_email": {
       "type": "string",
-      "title": "Email do Remetente"
+      "title": "Email do Remetente",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "required": [
