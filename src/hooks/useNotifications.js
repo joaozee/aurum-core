@@ -2,9 +2,13 @@ import { useState, useEffect, useCallback } from "react";
 import { showNotification } from "@/utils/notifications";
 import { base44 } from "@/api/base44Client";
 
+const hasNotificationApi = typeof window !== "undefined" && "Notification" in window;
+
 export function useNotifications(user) {
   const [notifications, setNotifications] = useState([]);
-  const [permissionState, setPermissionState] = useState(Notification.permission);
+  const [permissionState, setPermissionState] = useState(
+    hasNotificationApi ? Notification.permission : "denied"
+  );
 
   const loadNotifications = useCallback(async () => {
     if (!user?.email) return;
@@ -23,6 +27,7 @@ export function useNotifications(user) {
   // SW registration handled in main.jsx
 
   const requestPermission = async () => {
+    if (!hasNotificationApi) return "denied";
     const result = await Notification.requestPermission();
     setPermissionState(result);
     return result;
@@ -52,16 +57,21 @@ export function useNotifications(user) {
   useEffect(() => {
     if (!user?.email) return;
     const subscribeTime = new Date();
-    const unsub = base44.entities.Notification.subscribe((event) => {
-      if (event.type !== "create") return;
-      const record = event.data;
-      if (!record || record.user_email !== user.email) return;
-      // Only trigger for records created AFTER the subscription was initialized
-      if (record.created_date && new Date(record.created_date) <= subscribeTime) return;
-      setNotifications(prev => [record, ...prev].slice(0, 20));
-      sendBrowserNotification(record.title, record.body, record.link);
-    });
-    return unsub;
+    let unsub;
+    try {
+      unsub = base44.entities.Notification.subscribe((event) => {
+        if (event.type !== "create") return;
+        const record = event.data;
+        if (!record || record.user_email !== user.email) return;
+        // Only trigger for records created AFTER the subscription was initialized
+        if (record.created_date && new Date(record.created_date) <= subscribeTime) return;
+        setNotifications(prev => [record, ...prev].slice(0, 20));
+        sendBrowserNotification(record.title, record.body, record.link);
+      });
+    } catch (e) {
+      console.warn("Realtime notifications unavailable:", e);
+    }
+    return () => { if (unsub) unsub(); };
   }, [user?.email]);
 
   const unreadCount = notifications.filter(n => !n.read).length;
