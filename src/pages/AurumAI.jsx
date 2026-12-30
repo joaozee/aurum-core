@@ -46,7 +46,7 @@ export default function AurumAI() {
 
     const systemPrompt = `Você é o APP VELHO AI, assistente inteligente do APP VELHO. Você ajuda a equipe com resumos, análises e sugestões estratégicas. Responda sempre em português brasileiro, de forma clara e objetiva. Usuário atual: ${user?.full_name || "Membro"}.
 
-CONTEXTO ATUAL DO AURUM CLUB:
+CONTEXTO ATUAL DO APP VELHO:
 ${contextParts.join("\n\n")}`;
 
     try {

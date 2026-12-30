@@ -9,7 +9,7 @@ self.addEventListener('activate', function(event) {
 self.addEventListener('push', function(event) {
   const data = event.data ? event.data.json() : {};
   const options = {
-    body: data.body || 'Nova atualização do Aurum Core',
+    body: data.body || 'Nova atualização do APP VELHO CORE',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
     vibrate: [200, 100, 200],
@@ -19,7 +19,7 @@ self.addEventListener('push', function(event) {
     ]
   };
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Aurum Core', options)
+    self.registration.showNotification(data.title || 'APP VELHO CORE', options)
   );
 });
 
