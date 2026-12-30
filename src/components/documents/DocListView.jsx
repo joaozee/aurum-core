@@ -35,7 +35,7 @@ export default function DocListView({
   const isEmpty = folders.length === 0 && files.length === 0;
 
   return (
-    <div className="flex-1 overflow-y-auto p-4">
+    <div className="flex-1 overflow-y-auto overflow-x-auto p-4">
       {isEmpty ? (
         <div className="flex flex-col items-center justify-center h-64 text-muted-foreground">
           <FileTypeIcon name="" isFolder size={48} />
@@ -46,7 +46,7 @@ export default function DocListView({
           <thead>
             <tr className="border-b border-border">
               <th className={thCls} onClick={() => toggleSort("name")}>Nome <SortIcon col="name" /></th>
-              <th className={thCls} onClick={() => toggleSort("author")}>Autor <SortIcon col="author" /></th>
+              <th className={`${thCls} hidden sm:table-cell`} onClick={() => toggleSort("author")}>Autor <SortIcon col="author" /></th>
               <th className={thCls} onClick={() => toggleSort("modified")}>Modificado <SortIcon col="modified" /></th>
               <th className={thCls} onClick={() => toggleSort("type")}>Tipo <SortIcon col="type" /></th>
               <th className="w-8 pb-2" />
@@ -73,7 +73,7 @@ export default function DocListView({
                     {f.name}
                   </div>
                 </td>
-                <td className="py-2 text-xs text-muted-foreground">—</td>
+                <td className="py-2 text-xs text-muted-foreground hidden sm:table-cell">—</td>
                 <td className="py-2 text-xs text-muted-foreground">{moment(f.updated_date).format("DD/MM/YY HH:mm")}</td>
                 <td className="py-2 text-xs text-muted-foreground">Pasta</td>
                 <td className="py-2">
@@ -103,7 +103,7 @@ export default function DocListView({
                     {f.name}
                   </div>
                 </td>
-                <td className="py-2 text-xs text-muted-foreground">{f.author_name || "—"}</td>
+                <td className="py-2 text-xs text-muted-foreground hidden sm:table-cell">{f.author_name || "—"}</td>
                 <td className="py-2 text-xs text-muted-foreground">{moment(f.modified_date || f.updated_date).format("DD/MM/YY HH:mm")}</td>
                 <td className="py-2 text-xs text-muted-foreground">{extLabel(f.name)} {f.file_size ? "· " + formatSize(f.file_size) : ""}</td>
                 <td className="py-2">
