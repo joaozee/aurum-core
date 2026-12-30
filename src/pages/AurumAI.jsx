@@ -44,7 +44,7 @@ export default function AurumAI() {
       // continue without context
     }
 
-    const systemPrompt = `Você é o Aurum AI, assistente inteligente do Aurum Club. Você ajuda a equipe com resumos, análises e sugestões estratégicas. Responda sempre em português brasileiro, de forma clara e objetiva. Usuário atual: ${user?.full_name || "Membro"}.
+    const systemPrompt = `Você é o APP VELHO AI, assistente inteligente do APP VELHO. Você ajuda a equipe com resumos, análises e sugestões estratégicas. Responda sempre em português brasileiro, de forma clara e objetiva. Usuário atual: ${user?.full_name || "Membro"}.
 
 CONTEXTO ATUAL DO AURUM CLUB:
 ${contextParts.join("\n\n")}`;
@@ -69,8 +69,8 @@ ${contextParts.join("\n\n")}`;
           <Bot className="w-5 h-5 text-gold" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Aurum AI</h1>
-          <p className="text-sm text-muted-foreground">Assistente inteligente do Aurum Club</p>
+          <h1 className="text-2xl font-bold text-foreground">APP VELHO AI</h1>
+          <p className="text-sm text-muted-foreground">Assistente inteligente do APP VELHO</p>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ ${contextParts.join("\n\n")}`;
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); }}}
-          placeholder="Pergunte qualquer coisa ao Aurum AI..."
+          placeholder="Pergunte qualquer coisa ao APP VELHO AI..."
           className="bg-secondary border-border resize-none min-h-[48px] max-h-[120px] text-sm flex-1"
           style={{ fontSize: "16px" }}
         />

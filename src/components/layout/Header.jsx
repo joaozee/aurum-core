@@ -7,8 +7,8 @@ const pageTitles = {
   "/atualizacoes": "Updates",
   "/tarefas": "Tarefas",
   "/decisoes": "Decisões",
-  "/ideias": "Aurum Lab",
-  "/aurum-ai": "Aurum AI",
+  "/ideias": "APP VELHO Lab",
+  "/aurum-ai": "APP VELHO AI",
   "/documentos": "Documentos",
 };
 import { useState } from "react";
@@ -18,7 +18,7 @@ import NotificationCenter from "../notifications/NotificationCenter";
 export default function Header({ notifications = [], unreadCount = 0, onMarkAllRead, onMarkRead, mobileOpen, onMenuToggle }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
-  const pageTitle = pageTitles[location.pathname] || "Aurum Core";
+  const pageTitle = pageTitles[location.pathname] || "APP VELHO CORE";
 
   return (
     <header className="h-12 md:h-14 border-b border-border flex items-center justify-between px-4 md:px-6 shrink-0" style={{ background: "#0a0a0a" }}>

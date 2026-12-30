@@ -48,7 +48,7 @@ export default function Decisions() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Aurum Board</h1>
+          <h1 className="text-2xl font-bold text-foreground">APP VELHO Board</h1>
           <p className="text-sm text-muted-foreground mt-1">Central de decisões estratégicas</p>
         </div>
         <Button onClick={() => setShowModal(true)} className="hidden md:flex bg-gold hover:bg-gold-hover text-black gap-1.5">

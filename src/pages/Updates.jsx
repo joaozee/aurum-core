@@ -68,8 +68,8 @@ export default function Updates() {
   return (
     <div className="max-w-2xl mx-auto space-y-4 md:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Aurum Updates</h1>
-        <p className="text-sm text-muted-foreground mt-1">Feed interno do Aurum Club</p>
+        <h1 className="text-2xl font-bold text-foreground">APP VELHO Updates</h1>
+        <p className="text-sm text-muted-foreground mt-1">Feed interno do APP VELHO</p>
       </div>
 
       {/* Post box */}

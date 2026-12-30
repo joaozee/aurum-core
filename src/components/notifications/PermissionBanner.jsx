@@ -59,7 +59,7 @@ export default function PermissionBanner() {
     Notification.requestPermission().then((perm) => {
       setPermission(perm);
       if (perm === "granted") {
-        showNotification("Aurum Core ✅", "Notificações ativadas com sucesso!", "/");
+        showNotification("APP VELHO CORE ✅", "Notificações ativadas com sucesso!", "/");
         setHidden(true);
       }
     });

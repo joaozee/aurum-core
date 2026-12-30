@@ -12,7 +12,7 @@ const menuItems = [
   { path: "/tarefas", icon: CheckSquare, label: "Tarefas" },
   { path: "/decisoes", icon: Scale, label: "Decisões" },
   { path: "/ideias", icon: Lightbulb, label: "Ideias & Lab" },
-  { path: "/aurum-ai", icon: Bot, label: "Aurum AI" },
+  { path: "/aurum-ai", icon: Bot, label: "APP VELHO AI" },
   { path: "/documentos", icon: FolderOpen, label: "Documentos" },
 ];
 
@@ -38,7 +38,7 @@ export default function Sidebar({ collapsed, onToggle, user, mobileOpen, onMobil
         </button>
         {!collapsed && (
           <div className="overflow-hidden">
-            <p className="text-foreground font-bold text-lg leading-tight tracking-wide">Aurum</p>
+            <p className="text-foreground font-bold text-lg leading-tight tracking-wide">APP VELHO</p>
             <p className="text-[10px] text-muted-foreground tracking-[0.3em] uppercase">Core</p>
           </div>
         )}

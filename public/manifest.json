@@ -1,7 +1,7 @@
 {
-  "name": "Aurum Core",
-  "short_name": "Aurum",
-  "description": "Sistema operacional interno do Aurum Club",
+  "name": "APP VELHO CORE",
+  "short_name": "APP VELHO",
+  "description": "Sistema operacional interno do APP VELHO",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#F5A623",

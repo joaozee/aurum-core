@@ -42,7 +42,7 @@ export default function Dashboard() {
           Bem-vindo, {user?.full_name?.split(" ")[0] || "Usuário"} 👋
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          {moment().format("dddd, D [de] MMMM [de] YYYY")} · Aurum Club
+          {moment().format("dddd, D [de] MMMM [de] YYYY")} · APP VELHO
         </p>
       </div>
 
